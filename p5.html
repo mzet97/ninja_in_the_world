@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ninja MMORPG - Battle Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#f45925",
+              "background-light": "#f8f6f5",
+              "background-dark": "#221410",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+        .fan-menu-item {
+            transform-origin: bottom center;
+            transition: all 0.2s ease-in-out;
+        }
+        .fan-menu-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-white">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- Background Battle Scene -->
+<div class="absolute inset-0 z-0">
+<div class="h-full w-full bg-center bg-no-repeat bg-cover" data-alt="A mystical forest with large, ancient trees and glowing flora, serving as a battle arena." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBr9T_GiauKTKlQv8qiUMerJMj_7ao33iJRQLoxS6Gm85O06o7ce0ZkbmYsj_zZ86L2t6AhRTwblrtUgD3gn7S8Z4II-6omBpXK_U4iqjDSa4rzT_qp1A4kAdE0Gl1oOFpd2Qs8jb0DgFc3QdKMo2bxa_yHmblpnIuCMiBhVsv8NsM72-ysiR3nY_B56laYfU3XKmhezqN_5be45SSpCBEaNDhLk2kKPFyapvApqOgsWgMaQovRPvdKRHTyd5Jz1dpSc4KGyi9ROPA"); filter: brightness(0.6);'></div>
+</div>
+<!-- Main UI Container -->
+<div class="relative z-10 flex h-full w-full flex-col p-4 md:p-6 lg:p-8">
+<!-- Turn Order Timeline (Top) -->
+<div class="flex-shrink-0">
+<div class="mx-auto flex max-w-2xl items-center justify-center gap-2 rounded-lg bg-black/30 p-2 backdrop-blur-sm">
+<p class="text-sm font-bold text-primary mr-2 whitespace-nowrap">TURN ORDER:</p>
+<div class="flex items-center gap-3">
+<div class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-background-dark ring-2 ring-primary/50" data-alt="Player character icon, currently active turn.">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="person"></span>
+</div>
+<div class="h-10 w-10 rounded-full bg-background-dark/80 bg-cover bg-center" data-alt="Enemy 1 icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDu2ivE8K1devGk4z8ueG3OznLivKz79NlAHSgB-oCL-EHI5yiEADWihmIuZq9Oxu4KV1oIQBCM1stuD1hbX4LlCZ8KQSJIrFadecqjnY1PMD0LGgg42mgXSZ52t7M-mT_faWkyom9wy9xDnzchVCTao8fitbQmYr9WpBT3OwUVabFSjz_wCZeT5zsabFRrqm5C443bwn58RcWmZH5WZDF89yD1nks-KTiOjif9imh4c3Ko4DLREQiEVE_zoPSLzZbau2_2om4swg')"></div>
+<div class="h-10 w-10 rounded-full bg-background-dark/80 bg-cover bg-center" data-alt="Ally character icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCLgS2La71U2HV9cVIOza7M4cVp0Mk5axX5AVU8gXzY_BpQlUmsCu_ENRxI89kCylkIhtx-Pc_vrGoDVSWmfVcTULPdc3Iv-grN_WS6QSt8yKVFW3p7whNq-gGqE6hIUdQ3ZkMMXOxKILKP4DKIjY5-UATtsfsrm_qCoo1I4Xu0DWpB2Qt9jgzWkkeZWUMm0ZXMe2L9CwVeuuUzTRiTT5URJlJ-BqI4kUKkrBsOIuzesbBWdTj6DHaJ3kN-7lTMI6kpnTr-n9aDFIk')"></div>
+<div class="h-10 w-10 rounded-full bg-background-dark/80 bg-cover bg-center" data-alt="Enemy 2 icon" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDQiljRLAYBYxmbKvFNDLyUq3k7eyVhD-R_cX5aQpPDeNOMcK8C8ALmBbXgrLWnXylWMMVOUFFqt4lqFHVdlqS6kv3N_EzV0awfVIFOAf3HV4yklHq8o0mGuNTsuax6XSNUeS3yZKnj8k_WVtFPXgw2jjA8sEfLJzRtrpRDEz-C_1C1LQmUoUDrKLX9ZQ7Vs4GdEr1DXmIOo788jWYOkinoy7D8XB1kRlV7qgyUitaBQ_O5zN0uMMhRVKTvhDoLA5XWOkUvogL700g')"></div>
+</div>
+</div>
+</div>
+<!-- Main Battle Area -->
+<div class="flex flex-1 items-end justify-between px-4 sm:px-8 md:px-16">
+<!-- Player & Party Side (Left) -->
+<div class="flex flex-col items-center gap-12">
+<div class="flex -space-x-16">
+<!-- Ally Character -->
+<div class="flex flex-col items-center gap-2 opacity-80">
+<div class="w-full bg-center bg-no-repeat bg-cover aspect-[3/4] h-64 rounded-none" data-alt="Ninja ally with a green headband, poised for battle." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA8s2mbiAKX4OkMTqBekMdFUf2dNMWXbNHe3mLD422squUgNOKNxAsE6qC-owND4SiHru589d85OAb3L1X0lgg88r0lsZ-PC05ucElohKv3uy5b3AiMIfl2PwmkEERUHoDR4fqJfV3xT1TKK41fXAelfcZJDBxlGCuel5_p9jGdqz5jWBAN2fk7w_r3XP8uSR2qlutFWZ-YtUvGk2BG9Ybg4qhnjiTqnNorMITAVIQQe_169ocoCTcslt-tpJAyC0Hl14chBEWjkt4");'></div>
+<div class="w-48">
+<div class="flex flex-col gap-2 p-2 rounded-lg bg-black/30 backdrop-blur-sm">
+<div class="flex gap-4 justify-between">
+<p class="text-white text-base font-medium leading-normal">Kira</p>
+<p class="text-white text-sm font-normal leading-normal">100%</p>
+</div>
+<div class="rounded bg-[#54413b]"><div class="h-2 rounded bg-green-500" style="width: 100%;"></div></div>
+</div>
+</div>
+</div>
+<!-- Player Character -->
+<div class="flex flex-col items-center gap-2 z-10 scale-110">
+<div class="w-full bg-center bg-no-repeat bg-cover aspect-[3/4] h-72 rounded-none" data-alt="Main player ninja character with an orange outfit, in a combat stance." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDrspukzlafPYvsTSv0CY7beTGr7U_teWulVPal3J2M3eZx9Vx1TvIxyU31bTuV4VgDadlJZ-PpQlycBR1swCAa16nJJaN_8G5GQZBcLInq1HLy8oLaUecjC-uVYRoRUj7ECI6FYPa2M3DramzVJ06_iagS13FojoBybv85Q1Tdqw7B736Yb6DiD69Zu1yJCSVtkrPTGP_YKHCOyGWL7jzt9a0mX5p_3UfA1TeZx5Wo10VkCNTh6A5rk2wRDYK4v67YQccL6P9bSFc");'></div>
+<div class="w-48">
+<div class="flex flex-col gap-2 p-2 rounded-lg bg-black/30 backdrop-blur-sm">
+<div class="flex flex-col gap-2">
+<div class="flex gap-4 justify-between">
+<p class="text-white text-base font-medium leading-normal">Naruto - HP</p>
+<p class="text-white text-sm font-normal leading-normal">80%</p>
+</div>
+<div class="rounded bg-[#54413b]"><div class="h-2 rounded bg-red-500" style="width: 80%;"></div></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex gap-4 justify-between">
+<p class="text-white text-base font-medium leading-normal">Chakra</p>
+<p class="text-white text-sm font-normal leading-normal">90%</p>
+</div>
+<div class="rounded bg-[#54413b]"><div class="h-2 rounded bg-blue-500" style="width: 90%;"></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Enemy Side (Right) -->
+<div class="flex flex-col items-center gap-12">
+<div class="flex -space-x-12">
+<!-- Enemy 1 -->
+<div class="flex flex-col items-center gap-2">
+<div class="w-full bg-center bg-no-repeat bg-cover aspect-[3/4] h-64 rounded-none" data-alt="A menacing rogue ninja enemy with a scarred face." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAUqHcGv4fTUELWssszDCP3su0wDsbGuGE-MN6ZUrzYRGOpNM-VQSNP7rEHLVYgWRf_h-esSsdCPSaBy3lHMM4FD35DX4o8tRPACV5Os795Fl2rTUTnu5GPlUdm0iKFRHQzloqaulKqIoAMQDEz5jq04dDszXdb3JVyA7bEQA4fSceDYkUd1Kic57goOyvIUIy6AUQiUkStnMVBaatDoi0IdjG5ezQX2nDxehuhoFqEr2u86IjTYfLgVDSmLrNtRlkN1tbMSHsuVzE");'></div>
+<div class="w-48">
+<div class="flex flex-col gap-2 p-2 rounded-lg bg-black/30 backdrop-blur-sm">
+<div class="flex gap-4 justify-between">
+<p class="text-white text-base font-medium leading-normal">Rogue Ninja - HP</p>
+<p class="text-white text-sm font-normal leading-normal">65%</p>
+</div>
+<div class="rounded bg-[#54413b]"><div class="h-2 rounded bg-red-500" style="width: 65%;"></div></div>
+</div>
+</div>
+</div>
+<!-- Enemy 2 -->
+<div class="flex flex-col items-center gap-2 mt-12">
+<div class="w-full bg-center bg-no-repeat bg-cover aspect-[3/4] h-64 rounded-none" data-alt="A masked enemy ninja wielding two short swords." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD_gOTmA4aiuQkXH32bYJBTs7TBd5x748QDzY_ynqrjgSSDcSXATyrq5B4W9j9qBmRQLB-UIXuK0g4ArKGCjZdrxBuYz4bImhex8D2Y2Bl_xTvKOYUF7ZpqYAIuIDSnPtZfKoFWbNn-HBtWbMq1HgpYnZvztgfmelwUpKrkYTli1qM9uvMcsWFF8SBTJYMxDouKC9LUHED0FEFdJRQs4decoCAw2yNonfudJCruWdjvVGJLrdLgDN9M1xVVaFgrH-zXNRB76XY5Qgc");'></div>
+<div class="w-48">
+<div class="flex flex-col gap-2 p-2 rounded-lg bg-black/30 backdrop-blur-sm">
+<div class="flex gap-4 justify-between">
+<p class="text-white text-base font-medium leading-normal">Masked Assassin - HP</p>
+<p class="text-white text-sm font-normal leading-normal">70%</p>
+</div>
+<div class="rounded bg-[#54413b]"><div class="h-2 rounded bg-red-500" style="width: 70%;"></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Menu (Bottom) -->
+<div class="relative flex h-48 flex-shrink-0 items-end justify-center">
+<!-- Jutsu Sub-menu (Contextual) -->
+<div class="absolute bottom-28 flex gap-4">
+<div class="flex cursor-pointer flex-col items-center gap-1 rounded-lg border border-primary/50 bg-background-dark/70 p-3 text-center text-white backdrop-blur-sm transition hover:bg-primary hover:border-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="local_fire_department"></span>
+<p class="text-sm font-semibold">Fire Ball</p>
+<p class="text-xs text-blue-400">CP: 15</p>
+</div>
+<div class="flex cursor-pointer flex-col items-center gap-1 rounded-lg border border-primary/50 bg-background-dark/70 p-3 text-center text-white backdrop-blur-sm transition hover:bg-primary hover:border-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="bolt"></span>
+<p class="text-sm font-semibold">Lightning Blade</p>
+<p class="text-xs text-blue-400">CP: 20</p>
+</div>
+<div class="flex cursor-pointer flex-col items-center gap-1 rounded-lg border border-primary/50 bg-background-dark/70 p-3 text-center text-white backdrop-blur-sm transition hover:bg-primary hover:border-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="visibility"></span>
+<p class="text-sm font-semibold">Shadow Clone</p>
+<p class="text-xs text-blue-400">CP: 25</p>
+</div>
+</div>
+<!-- Fan-shaped Main Menu -->
+<div class="flex items-end justify-center">
+<button class="fan-menu-item relative flex -mr-4 flex-col items-center gap-2 rounded-t-lg bg-slate-800/80 px-6 py-3 backdrop-blur-sm hover:bg-primary" style="transform: rotate(-15deg);">
+<span class="material-symbols-outlined text-3xl" data-icon="swords"></span>
+<span class="font-bold">Ataque</span>
+</button>
+<button class="fan-menu-item relative z-[5] flex flex-col items-center gap-2 rounded-t-xl bg-primary px-8 py-4 backdrop-blur-sm" style="transform: translateY(-10px) scale(1.05);">
+<span class="material-symbols-outlined text-3xl" data-icon="auto_awesome"></span>
+<span class="font-bold">Jutsu</span>
+</button>
+<button class="fan-menu-item relative flex -ml-4 flex-col items-center gap-2 rounded-t-lg bg-slate-800/80 px-6 py-3 backdrop-blur-sm hover:bg-primary" style="transform: rotate(15deg);">
+<span class="material-symbols-outlined text-3xl" data-icon="healing"></span>
+<span class="font-bold">Itens</span>
+</button>
+</div>
+<!-- Combat Log (Bottom Right) -->
+<div class="absolute bottom-4 right-4 h-32 w-64 rounded-lg bg-black/30 p-2 text-sm text-gray-300 backdrop-blur-sm overflow-y-auto">
+<p><span class="text-primary">Naruto</span> usou <span class="text-blue-400">Lightning Blade</span>!</p>
+<p><span class="text-red-500">Rogue Ninja</span> recebeu 124 de dano.</p>
+<p><span class="text-red-500">Rogue Ninja</span> ataca <span class="text-primary">Naruto</span>.</p>
+<p><span class="text-primary">Naruto</span> recebeu 45 de dano.</p>
+</div>
+</div>
+</div>
+</div>
+</body></html>

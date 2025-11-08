@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vila Oculta da Folha</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f45925",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#221410",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-screen w-full flex-col overflow-hidden group/design-root">
+<!-- Main Interactive Scene -->
+<div class="absolute inset-0 w-full h-full bg-center bg-no-repeat bg-cover" data-alt="A panoramic, anime-style view of a ninja village's main street during daytime, with traditional Japanese buildings and cherry blossom trees." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXNq7n1CZfL6RiO3zDdMx4P649ShMbFgsegzTbJ5tyg9LFvt-q95lENCplVpPWgqs4dE89XuGzWDWomtO4gpP2Lj40skmUODYMcoQ-8WOsLT4AEXib49ucfyUQWPHqWtTVkvueR6Pz1tbOpBgrO8vQBdRVnXIBeRj-jBSqb86oxrOe4gHjWQYqEUDlhdDVU7ppVPq4w1iVrepWLsin274NawMgB6gGx2ACWqZDMlV4e_F1WbbRN3HM8GHEJJ7gVTMikG0v29nFaqo');">
+<div class="absolute inset-0 bg-black/20"></div>
+</div>
+<div class="relative flex flex-col h-full p-6 lg:p-8">
+<!-- Top Section -->
+<div class="flex items-start justify-between w-full">
+<!-- Location Name -->
+<div class="bg-background-dark/50 backdrop-blur-sm p-3 rounded-lg">
+<h1 class="text-white text-xl font-bold leading-none font-display">Vila Oculta da Folha</h1>
+<p class="text-white/70 text-sm font-normal leading-tight">Servidor: Shinobi-1</p>
+</div>
+<!-- Right Toolbar -->
+<div class="flex flex-col items-end gap-4">
+<!-- Quick Navigation -->
+<div class="flex gap-2 p-2 bg-background-dark/50 backdrop-blur-sm rounded-lg border border-white/10">
+<button class="p-2 text-white/80 hover:text-white hover:bg-primary/30 rounded-md transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">school</span>
+<span class="absolute top-full mt-2 right-0 w-max bg-background-dark text-white text-xs font-medium px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Academia</span>
+</button>
+<button class="p-2 text-white/80 hover:text-white hover:bg-primary/30 rounded-md transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">storefront</span>
+<span class="absolute top-full mt-2 right-0 w-max bg-background-dark text-white text-xs font-medium px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Loja</span>
+</button>
+<button class="p-2 text-white/80 hover:text-white hover:bg-primary/30 rounded-md transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">fort</span>
+<span class="absolute top-full mt-2 right-0 w-max bg-background-dark text-white text-xs font-medium px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Gabinete do Kage</span>
+</button>
+<button class="p-2 text-white/80 hover:text-white hover:bg-primary/30 rounded-md transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">door_front</span>
+<span class="absolute top-full mt-2 right-0 w-max bg-background-dark text-white text-xs font-medium px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Portão</span>
+</button>
+</div>
+<!-- Main Menu -->
+<div class="flex gap-2 p-2 bg-background-dark/50 backdrop-blur-sm rounded-lg border border-white/10">
+<button class="p-2 text-white/80 hover:text-white hover:bg-primary/30 rounded-md transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">inventory_2</span>
+<span class="absolute top-full mt-2 right-0 w-max bg-background-dark text-white text-xs font-medium px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Inventário</span>
+</button>
+<button class="p-2 text-white/80 hover:text-white hover:bg-primary/30 rounded-md transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">group</span>
+<span class="absolute top-full mt-2 right-0 w-max bg-background-dark text-white text-xs font-medium px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Amigos</span>
+</button>
+<button class="p-2 text-white/80 hover:text-white hover:bg-primary/30 rounded-md transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">shield</span>
+<span class="absolute top-full mt-2 right-0 w-max bg-background-dark text-white text-xs font-medium px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Clã</span>
+</button>
+<button class="p-2 text-white/80 hover:text-white hover:bg-primary/30 rounded-md transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<span class="absolute top-full mt-2 right-0 w-max bg-background-dark text-white text-xs font-medium px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Configurações</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Section -->
+<div class="flex items-end justify-between w-full mt-auto">
+<!-- Player HUD -->
+<div class="flex flex-col gap-4 p-4 max-w-xs w-full bg-background-dark/50 backdrop-blur-sm rounded-lg border border-white/10">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 border-2 border-primary" data-alt="Avatar of a male ninja character with spiky hair and a headband." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC08rStevzARY_ln8tH4Va7mZm8NPnSD7gol9kepI2YrNEHvN_FYG9-X8A2yEo5FJRppWW2Pu7HFnYCTUXP0DwQV7_Hvt4vAcRmx4WRxF2NN-JlFK_0L85bLZDZwyVZ8ovYmwmPbcBU6_sh6FX4_tPVcBpW7RgpwPaf_h3LxawCExm0muJt_m0TW3Q0dRquZ11Q3MyiQA-uiKk2BgOB4o4ovRPCifOvRLsnFGE66bi1Yy3nydvMLKl63CA75ia5tjccHBHHEf33xc4');"></div>
+<div class="flex flex-col">
+<h1 class="text-white text-lg font-bold leading-tight">ShinobiPlayer</h1>
+<p class="text-white/70 text-sm font-medium leading-tight">Nível 50</p>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex flex-col gap-1.5">
+<div class="flex gap-4 justify-between items-center">
+<p class="text-white text-sm font-semibold leading-none">HP</p>
+<p class="text-white/80 text-xs font-normal leading-none">1200 / 1500</p>
+</div>
+<div class="rounded-full bg-black/30 h-2.5">
+<div class="h-full rounded-full bg-gradient-to-r from-red-500 to-red-700" style="width: 80%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex gap-4 justify-between items-center">
+<p class="text-white text-sm font-semibold leading-none">Chakra</p>
+<p class="text-white/80 text-xs font-normal leading-none">650 / 1000</p>
+</div>
+<div class="rounded-full bg-black/30 h-2.5">
+<div class="h-full rounded-full bg-gradient-to-r from-blue-400 to-blue-600" style="width: 65%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Box -->
+<div class="flex flex-col max-w-md w-full h-48 bg-background-dark/50 backdrop-blur-sm rounded-lg border border-white/10 overflow-hidden">
+<div class="flex-grow p-3 text-sm text-white/90 overflow-y-auto">
+<p><span class="font-semibold text-yellow-400">[Sistema]:</span> Bem-vindo à Vila Oculta da Folha!</p>
+<p><span class="font-semibold text-cyan-400">[KageSama]:</span> Alguém para missão rank A?</p>
+<p><span class="font-semibold text-green-400">[Player2]:</span> claro, me add</p>
+</div>
+<div class="flex items-center bg-background-dark/60 p-2">
+<input class="w-full bg-transparent text-white text-sm border-0 focus:ring-0 placeholder-white/50" placeholder="Digite sua mensagem..." type="text"/>
+<button class="p-2 text-white/80 hover:text-white">
+<span class="material-symbols-outlined text-xl">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

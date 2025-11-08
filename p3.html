@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventário &amp; Jutsus - Ninja MMORPG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b91c1c", // Crimson/Dark Red
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111318",
+                        "surface-dark": "#1a1d23",
+                        "border-dark": "#282e39",
+                        "text-muted-dark": "#9da6b9",
+                        "highlight-gold": "#f59e0b",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px;
+        }
+        .skill-node {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .skill-node:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.7); /* highlight-gold with opacity */
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="flex h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex-shrink-0 w-64 bg-surface-dark/50 border-r border-border-dark">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 p-2">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-center bg-no-repeat bg-cover" data-alt="Avatar of a ninja character" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAIC_3nyz3ONNSLPsqxk3gPp6HVgh1ZommLNrAoi23qmsV2DWvwPobThPBm1T5uWtmuyHumYpWf04yvHUSIXj41iv9_o7JjTFzNKZhwTaV3iN14a_RYh-Dnvj3g-FJwcg9QcmFsJwNVv_P7AjejgCvUherjkwVFhs7mQIWpwxWA8TGR8G7Ar7uEkZZzYG7wL5Fyxiws8yrr9xDgSdKIdHDnYxivG62IzSD5a40TTZ-xavxQccd16izgXpe35z7U7ngyr16DVEK-MJc");'></div>
+<span class="absolute bottom-0 right-0 block h-3.5 w-3.5 rounded-full border-2 border-surface-dark bg-green-500"></span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-bold leading-normal">KageNaruto</h1>
+<p class="text-text-muted-dark text-sm font-normal leading-normal">Nível 50 - Jounin</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-border-dark text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<p class="text-sm font-medium leading-normal">Inventário</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-border-dark/50 text-text-muted-dark hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<p class="text-sm font-medium leading-normal">Habilidades</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-border-dark/50 text-text-muted-dark hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+<p class="text-sm font-medium leading-normal">Missões</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-border-dark/50 text-text-muted-dark hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<p class="text-sm font-medium leading-normal">Clã</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-border-dark/50 text-text-muted-dark hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<p class="text-sm font-medium leading-normal">Loja</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-border-dark/50 text-text-muted-dark hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Configurações</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-border-dark/50 text-text-muted-dark hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium leading-normal">Sair</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8 overflow-y-auto">
+<div class="flex flex-col h-full">
+<!-- PageHeading -->
+<header class="flex flex-wrap justify-between items-center gap-3 mb-6">
+<h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em]">Inventário &amp; Jutsus</h1>
+</header>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8 flex-1">
+<!-- Left Panel: Inventory & Equipment -->
+<div class="flex flex-col gap-6">
+<div class="bg-surface-dark border border-border-dark rounded-xl p-4">
+<!-- Filters -->
+<div class="flex gap-2 p-1 mb-4 border-b border-border-dark pb-4">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary pl-4 pr-4 text-sm font-semibold text-white">Todos</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-border-dark hover:bg-border-dark/70 pl-4 pr-4 text-sm font-medium text-text-muted-dark">Armas</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-border-dark hover:bg-border-dark/70 pl-4 pr-4 text-sm font-medium text-text-muted-dark">Armaduras</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-border-dark hover:bg-border-dark/70 pl-4 pr-4 text-sm font-medium text-text-muted-dark">Consumíveis</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-border-dark hover:bg-border-dark/70 pl-4 pr-4 text-sm font-medium text-text-muted-dark">Materiais</button>
+</div>
+<!-- Inventory Grid -->
+<div class="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-2">
+<!-- Example items -->
+<div class="w-full aspect-square bg-border-dark rounded-lg bg-center bg-no-repeat bg-contain p-1" data-alt="Kunai icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGauR_gjLEy4hIoNV2CiZpF-8D9ghdb1_7wVCbsggTBrJ4tF5pjxxu_Ij3fE0hM1uZnVtZhosDctzzX6-X2ceuFbZIaKru_ISaNqGMQtTEfb2ZH4pjJIuA_rbrffgH3vVYA5zgEzMwdqrmtkOoUi8eZZ8OGpRrCqUPKCLMY3FsLSeF_U7SswNgcj2TH024pgs8lVAEr2g7UiTtuXZ3iSlVQUjN4AoLdhyeG_YkXGqH8Eg_ddPIV_Qs9oQ_-sE06REDTVjgCKnuLbY");'></div>
+<div class="w-full aspect-square bg-border-dark rounded-lg bg-center bg-no-repeat bg-contain p-1" data-alt="Shuriken icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB8wJd21fCvm0YuGkDqzimP9pF6ZjrMCdCfiswQxX_CHN4w10ERj_f3I6fDALSdfoj-h1b3WNZlKqHZ5G_boOkRznk94Dns0NPmo0_-rTnKqvhMeULhYV0NeM_sNZiyl7HdhSYDxIdQ618N9LazF55HsGzMON4TFuuh9t_REBsZmHC2hfeq3zs_14XP15bred0vXA9w8_T58RREpgSAUxzsL8Ifjx3ZwVPZ-20JWerCUcRTpVnS5VTzC4aThkXDD6cifLC-_bH4TN4");'></div>
+<div class="w-full aspect-square bg-border-dark rounded-lg bg-center bg-no-repeat bg-contain p-1" data-alt="Scroll icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA1K9EdV1V716PcG_JltRuvd7MkraTOk-lPOaAWL_VC9WQcoqEi8GU9aSJzIxLLPtmrbDPhFJO8fycb3CuXUCVkeH0NXRnCynZ_B3zgL2YuhYDXK3a4gkaka12MbG2QqNL9rEFUAyPJvfQYiFnDsVsM21Audg84P2HMz3WEhxeu37CR8RYidyoOGnoEB1XCVMBbaWqe_FIgRKZ2-Sq3aHT-O6HUcTG1sL0PJDQRRfdSi2Mbw9Mwuru77ZK0PUC1IheCU3POqGO9VtE");'></div>
+<div class="w-full aspect-square bg-border-dark rounded-lg bg-center bg-no-repeat bg-contain p-1" data-alt="Health Potion icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5kjeQt_q4WjDjgQx6rGAdD00Y6bCcMH-rXdqjOAVetHetr6WQRLvizeXizOjZHPwhZARSAwoasFqEIV0rJlroJZSGYHPkc-Ssczjxfwbk8bTdoq1OdTxk0Lljdalxx6bWPiqgZjQVcOKq1GqUDnl5-H-9j4rX4jm54cMOyoipz-4fXJ2xHtHmQRWwm35516HHBche1N2jfL7CX0pwmKPsn4xVtvoT5XV9bcbGaRLNgrHImebjimg8xAsXoyElfTVeaN-g0cLuLho");'></div>
+<!-- Empty Slots -->
+<div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div>
+<div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div>
+<div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div>
+<div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div>
+<!-- ... repeat for a full grid ... -->
+<div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div><div class="w-full aspect-square bg-border-dark/50 rounded-lg"></div>
+</div>
+</div>
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6 flex-1 flex items-center justify-center">
+<!-- Character Preview & Equipment Slots -->
+<div class="grid grid-cols-3 grid-rows-4 gap-4 items-center w-full max-w-md">
+<div class="w-16 h-16 bg-border-dark/50 rounded-lg justify-self-end"></div> <!-- Head -->
+<div class="w-16 h-16 bg-border-dark rounded-lg justify-self-center self-start" data-alt="Equipped Headband"></div>
+<div class="w-16 h-16 bg-border-dark/50 rounded-lg justify-self-start"></div> <!-- Accessory 1 -->
+<div class="w-16 h-16 bg-border-dark rounded-lg justify-self-end" data-alt="Equipped Main Weapon"></div>
+<div class="row-span-2 bg-center bg-no-repeat bg-contain h-48 w-full" data-alt="Ninja character silhouette" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxyqBiwqej7_uUmAVzFT_zxqDJhVRGQWPntGJBt47kSWk7mek48WSlfk_NqI7q7joR3FxhJJPj2Bbp5kLougd4gRpyepxwNf3Lb7nHXEQibs22qaRDW-_iInxOJa-AKyFGKxyIGQ96gxpWdnIsb3SASBSfEQIzOcR_MZxqOlqVldQHhIualWDClBPWxlDpRmCVg8fEix0dNTU94bp0QttGY2OJFNd0Sp7XJkxg9q-AOu6I9SK2PdL9MEhyA1UP89KWJ3aYmecxPjc");'></div>
+<div class="w-16 h-16 bg-border-dark/50 rounded-lg justify-self-start"></div> <!-- Chest -->
+<div class="w-16 h-16 bg-border-dark/50 rounded-lg justify-self-end"></div> <!-- Secondary Weapon -->
+<div class="w-16 h-16 bg-border-dark/50 rounded-lg justify-self-start"></div> <!-- Hands -->
+<div class="w-16 h-16 bg-border-dark/50 rounded-lg justify-self-end"></div> <!-- Legs -->
+<div class="w-16 h-16 bg-border-dark/50 rounded-lg justify-self-center self-end"></div> <!-- Feet -->
+<div class="w-16 h-16 bg-border-dark/50 rounded-lg justify-self-start"></div> <!-- Accessory 2 -->
+</div>
+</div>
+</div>
+<!-- Right Panel: Skill Tree -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6 flex flex-col">
+<div class="flex justify-between items-center mb-4 pb-4 border-b border-border-dark">
+<h2 class="text-2xl font-bold text-white">Árvore de Jutsus</h2>
+<div class="flex items-center gap-2">
+<span class="text-text-muted-dark text-sm">Pontos Disponíveis:</span>
+<span class="text-highlight-gold font-bold text-lg">3</span>
+</div>
+</div>
+<!-- Skill Tree Visualization -->
+<div class="flex-1 flex flex-col items-center justify-center relative bg-[url('https://www.transparenttextures.com/patterns/old-paper.png')] bg-opacity-10 rounded-lg p-4">
+<!-- Skill Tree Branches (Simplified) -->
+<div class="flex flex-col items-center gap-12">
+<!-- Ninjutsu Branch -->
+<div class="flex flex-col items-center">
+<div class="skill-node w-16 h-16 bg-border-dark border-2 border-highlight-gold rounded-full flex items-center justify-center cursor-pointer shadow-lg" data-alt="Fire Style Jutsu icon">
+<span class="material-symbols-outlined text-highlight-gold" style="font-size: 32px;">local_fire_department</span>
+</div>
+<div class="h-8 w-px bg-text-muted-dark/50"></div>
+<div class="flex gap-16">
+<div class="skill-node w-16 h-16 bg-border-dark border-2 border-blue-400 rounded-full flex items-center justify-center cursor-pointer" data-alt="Water Style Jutsu icon">
+<span class="material-symbols-outlined text-blue-400" style="font-size: 32px;">water_drop</span>
+</div>
+<div class="skill-node w-16 h-16 bg-border-dark border-2 border-gray-500 rounded-full flex items-center justify-center cursor-not-allowed opacity-50" data-alt="Lightning Style Jutsu icon (locked)">
+<span class="material-symbols-outlined text-gray-500" style="font-size: 32px;">bolt</span>
+</div>
+</div>
+</div>
+<!-- Taijutsu Branch -->
+<div class="flex flex-col items-center">
+<div class="skill-node w-16 h-16 bg-border-dark border-2 border-green-400 rounded-full flex items-center justify-center cursor-pointer" data-alt="Taijutsu icon">
+<span class="material-symbols-outlined text-green-400" style="font-size: 32px;">sports_mma</span>
+</div>
+<div class="h-8 w-px bg-text-muted-dark/50"></div>
+<div class="skill-node w-16 h-16 bg-border-dark border-2 border-gray-500 rounded-full flex items-center justify-center cursor-not-allowed opacity-50" data-alt="Advanced Taijutsu icon (locked)">
+<span class="material-symbols-outlined text-gray-500" style="font-size: 32px;">directions_run</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Jutsu Details Panel -->
+<div class="mt-6 p-4 bg-background-dark rounded-lg border border-border-dark">
+<h3 class="text-lg font-bold text-highlight-gold">Katon: Goukakyuu no Jutsu</h3>
+<p class="text-sm text-text-muted-dark mt-1">Ninjutsu de Fogo de nível básico.</p>
+<hr class="border-border-dark my-3"/>
+<p class="text-sm text-white mb-3">O usuário amassa seu chakra dentro do corpo e o converte em fogo, liberando-o da boca como uma esfera massiva de chamas.</p>
+<div class="flex gap-4 text-sm">
+<span class="text-blue-400">Custo de Chakra: 50</span>
+<span class="text-red-400">Dano: 120</span>
+<span class="text-gray-400">Recarga: 5s</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

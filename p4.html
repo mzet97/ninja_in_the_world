@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ninja MMORPG - Arena de Combate</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#d41111",
+            "background-light": "#f8f6f6",
+            "background-dark": "#181111", // Using a slightly different dark to match the original components.
+          },
+          fontFamily: {
+            "display": ["Be Vietnam Pro", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-image: url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .bg-opacity-layer {
+      background-color: rgba(24, 17, 17, 0.85);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark/0 group/design-root overflow-x-hidden">
+<div class="bg-opacity-layer">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 sm:px-8 md:px-16 lg:px-24 xl:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-7xl flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#392828] px-4 sm:px-6 md:px-10 py-3">
+<div class="flex items-center gap-4 text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Ninja MMORPG</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-center gap-8">
+<div class="flex items-center gap-9">
+<a class="text-white/70 hover:text-white text-sm font-medium leading-normal" href="#">Início</a>
+<a class="text-white/70 hover:text-white text-sm font-medium leading-normal" href="#">Missões</a>
+<a class="text-white/70 hover:text-white text-sm font-medium leading-normal" href="#">Clã</a>
+<a class="text-white/70 hover:text-white text-sm font-medium leading-normal" href="#">Loja</a>
+<a class="text-white text-sm font-bold leading-normal" href="#">Torneios</a>
+</div>
+</div>
+<div class="flex items-center justify-end gap-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="truncate">Jogar</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCutIn0LieNHDBC9Qr2dWqaWT5-b52SSZz4v8H5Ai61GNU_D0g4A7mcq-kZtnuajhZryBtQ8ZfxVfke8WiHArgULIgIGVZynD9QpE3j2FLrwaP2aTvTW1wkx5MjB6r1UNtFi_K8EdNIgb4fT1JPEwk6weiMjhY2XpagLY_bwFGgx1ZkDT8h6DjD1AZcvUY0_Epv6IU05DUV8djx3upuVAZqwU1KI1i2yrTUBagwV8bIpUQmmG0volqEJACWzbsosgYJlO36wyqGSu4");'></div>
+</div>
+</header>
+<main class="flex-1 mt-6">
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<p class="text-white text-4xl font-black leading-tight tracking-[-0.033em] min-w-72">Arena de Combate</p>
+</div>
+<div class="pb-3">
+<div class="flex border-b border-[#543b3b] px-4 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-white pb-[13px] pt-4" href="#">
+<p class="text-white text-sm font-bold leading-normal tracking-[0.015em]">Torneios Oficiais (PvE)</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#b99d9d] pb-[13px] pt-4 hover:text-white transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Arena Online (PvP)</p>
+</a>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-6 p-4">
+<div class="flex-1 flex flex-col gap-6">
+<section>
+<h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Torneios Disponíveis</h2>
+<div class="flex overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex items-stretch p-4 gap-4">
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg bg-[#271c1c]/80 shadow-lg min-w-64 border border-transparent hover:border-primary transition-all">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-lg flex flex-col" data-alt="Chunin Exam Arena" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqPYPp2X4TQPdVqv5Gwjj71xgR7iiT2Vw_uPWjyIriNbiEEl5isaA43fzjCQ2JpZQvSPY1S5tNS4xvDF-fbr-LesJRu_J7z5NxRhT-ivYewniaDEOS8QSFuSCMZmNCwJO28ZnBz0PKjei8mnFfmJVNEI8xM8mGjRV93PkLZaaL8qXaKtgTpUAUXa01Lp2b_uEW1nFzKg8if_0Q_NKwI9pIcF1fbkHPt7RPiZPOO8qs3DJlsRf177H9zTp94Dauq9UNAGXBdtaIIq8");'></div>
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-white text-base font-medium leading-normal">Exame Chunin</p>
+<p class="text-[#b99d9d] text-sm font-normal leading-normal">Dificuldade: Genin. Recompensas: Ryo, Título.</p>
+<div class="flex items-center gap-2 mt-2 text-amber-400 text-sm">
+<span class="material-symbols-outlined !text-base">timer</span>
+<span>Inicia em: 24:15:03</span>
+</div>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#392828] text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#4a3535] transition-colors">
+<span class="truncate">Inscrever-se</span>
+</button>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg bg-[#271c1c]/80 shadow-lg min-w-64 border border-primary">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-lg flex flex-col" data-alt="Kage's Tournament Grounds" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAx9ERhxzXULbsmbyNV93doer4Cb_IDC9bw-cvsmojzjOOJIGwzaq-7m7DoN4EApYZdYt_HySFlosloa9byhpEcO6QvM056trsqjzMvBw0igKwC7rQ7p9vhlODgA5D-aK_rREn3xdWwPLNOU9Er3HGPhoVOASvE1um8u6CsZDNXwF8SXpKnUxc4iZPDN_0SofRSy_ZnthKKA1QhrccR5UWpffYbgr--mtCqVwm6bNuXOajzt8vJXoVroWylnLwrtZOh3xwfHazhnr8");'></div>
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-white text-base font-medium leading-normal">Torneio do Kage</p>
+<p class="text-[#b99d9d] text-sm font-normal leading-normal">Dificuldade: Jonin. Recompensas: Kunai Lendária.</p>
+<div class="flex items-center gap-2 mt-2 text-amber-400 text-sm">
+<span class="material-symbols-outlined !text-base">timer</span>
+<span>Inicia em: 02:45:51</span>
+</div>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]" disabled="">
+<span class="truncate">Inscrito</span>
+</button>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-lg bg-[#271c1c]/80 shadow-lg min-w-64 border border-transparent hover:border-primary transition-all">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-lg flex flex-col" data-alt="Valley of the End battlefield" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDM7Gvh2pQ9P-jww82sw4hUktSv6ph58RPlDdG98ugiH76nVQCH9ye8OL9JgtAyo8idyQeUMBWWK3WWCiTQ8rZwiI49Rd3uzM3lMHUIij6Kw_aBlKpgmkb51kTjnIz0x7AuQA89AvOTcI5yy8W-E0hZyOLw7JRY3bBcw8zarBPzXE2ftq7yc2Y7FqXdDnKykCypAie6ufoVRt4fLSNWCqs8kV0ySYFL2yLSQGERT6GU9fnXUKoP7f6IBKIPzaYFBP9ViYOtrC5qZKk");'></div>
+<div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+<div>
+<p class="text-white text-base font-medium leading-normal">Batalha do Vale do Fim</p>
+<p class="text-[#b99d9d] text-sm font-normal leading-normal">Dificuldade: Chunin. Recompensas: Equip. raro.</p>
+<div class="flex items-center gap-2 mt-2 text-amber-400 text-sm">
+<span class="material-symbols-outlined !text-base">timer</span>
+<span>Inicia em: 1d 18:30:11</span>
+</div>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#392828] text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#4a3535] transition-colors">
+<span class="truncate">Inscrever-se</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="flex-1 flex flex-col bg-[#271c1c]/60 rounded-lg p-6 border border-[#392828]">
+<h3 class="text-white text-xl font-bold mb-4">Chaves do Torneio do Kage</h3>
+<div class="flex-1 flex items-center justify-center">
+<p class="text-[#b99d9d]">Visualização da árvore de chaves do torneio aparecerá aqui.</p>
+<!-- Placeholder for Bracket View Component -->
+</div>
+</section>
+</div>
+<aside class="w-full lg:w-80 flex-shrink-0">
+<div class="bg-[#271c1c]/80 rounded-lg p-6 border border-[#392828] sticky top-6">
+<h3 class="text-xl font-bold text-amber-400 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">military_tech</span>
+                        Hall da Fama
+                      </h3>
+<div class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Avatar do campeão Ryujin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTu4eLxpDC-a-w1A3CPkOvjnFKWiDK61N5jD2cvf5yPFXjf-h3b4KK_gM6i4jomd4E4HI7XES_Idy_eEc5BGYcZhpqOB72Nc_CJfd1Dw8sGa9xtK8QjTqJr-HD8eV_NZByofEnrQoIVlDpS4bgwlz0EGlhvZes-UyQVD3d5if5Gq53dWGFtykRiZXFZ3gmpjFmhTgB5iOzwx8RoHVdlyV-k8_eOsWYJ75WpzLEIJhqwiyzE_zNlK23cQ8sIJUfxuM1RCDYW9Iq4uk"/>
+<div>
+<p class="font-bold text-white">Ryujin</p>
+<p class="text-xs text-[#b99d9d]">Vencedor do Torneio do Kage</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Avatar da campeã Sakura" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkBFe1U3qz97yHgOmTMnRFia1Akh7kcgU9Q5Bfkp4v55ZsFuOVJ1LJ0K9oE4V6XQUwNN3J-gT3Xe1QSlbOWXDMMFcsLg2hnHe41pCdQGrG0hsjzZBJ32efc21ee7NVbmKvBIkVLPe4THVwPT7uWbURk0glNylgIN9ma0k1-iF6Obww7Bib6c22o3eBCf3CCnL49bCSbx5vQGqoTwdyhXFIgj-fhqWNe6Qwkw4W5ZJZ1eZjt-s7ydka4I6UwhRdUboWiHhgRbGtb5A"/>
+<div>
+<p class="font-bold text-white">Sakura</p>
+<p class="text-xs text-[#b99d9d]">Vencedora do Exame Chunin</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Avatar do campeão Kenji" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtlhN_TBI25ZiDqzN36UYkYF59GY-4HJgYRq8FztnhFeGli1yey8g27Ld0FSwMaIVadpMpQ1tNTRonePUPkW1zEcmPqR1f-23XI3uOHPWR03pvfg9mhYlxK3I-sbX97IIw4rpJ0AusnZKfqtzu3Jxg6Oks8ny_Zjkn-0LRub4WqcCwxhAPqXUDH6-8992vLGS39uJGz6lJpUq65BTFUV7lsYVPS7oZs3ogq2WayoqMa070UFJjYNZVyIP5Bzd-FKFclO5HsCUwwRc"/>
+<div>
+<p class="font-bold text-white">Kenji</p>
+<p class="text-xs text-[#b99d9d]">Vencedor do Torneio do Kage</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Avatar da campeã Akemi" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9n6jyYjlzHt6X3JILtL4ibi_WH104lm9NvWHoP8ZJ2Ef6VZDzmW7PJWjxbqcO7Y_oRXfdSaX20HyRhcRAe2yclpSArqLP74Fo1KDf9IjBOgK6Wt6nVGzPEd0-ohyfXpsroqEHdHOacS2jJZ238N_3spsDc7mUq17Vdk_47bIYwSEaMK9zsp91nNXUYmhaCfNXVRqHVyurXhKWuhzb9fd5gaAFAbPLm3kplCIlHrNvbztvdZTtGjDoQpVOjJMHnzhvAvQ_9QTiMC0"/>
+<div>
+<p class="font-bold text-white">Akemi</p>
+<p class="text-xs text-[#b99d9d]">Vencedora da Batalha do Vale</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Avatar do campeão Haku" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVFYegh5ExmEFLJzFqUec4mHsSq3rLpQHcuUA5fEVTSoSoQjSJOCDR1UAEk-x3KiUK3FZOwZ3i575DDV84xLO640AFPNV8JwPNFn2Cx7c38Ez98YxgFkLCjwJQphMO1fqkUYNg9TU0IIG8e57LGRIwbDLHV-VmgejfJV_WiC_fVkQlZF6cnl-PAPpgvYSB1yBywHK7-yg58JgLDDwKpfInjqPdq0sx_2k0fpY389Gn-eMN1prtQhdUdqKlax2JPX686OfvcEobbMs"/>
+<div>
+<p class="font-bold text-white">Haku</p>
+<p class="text-xs text-[#b99d9d]">Vencedor do Torneio do Kage</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

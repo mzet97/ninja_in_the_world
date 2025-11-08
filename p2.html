@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ninja MMORPG HUD</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;family=Spline+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+<body class="font-display">
+<div class="relative w-screen h-screen bg-center bg-no-repeat bg-cover" data-alt="A lush, green forest with tall trees and sunlight filtering through the leaves, representing the game world." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVYeRl_n49t8999PAFwm6Y5pKZSSAOekODlkURTu8gmW5yANvRtHz7QgvG11MpQScca0czu_jzr4RgzcsdRqp8ZZ3Bcs3WsT_YCc_KpoOWngDUsfBPemH80nI83dj00zkqgSPcJN35EpD_N961hDiz5b6JC90gQmrTWBUGswDVLmIjx00Lm1ulX9S0HYc67r2cc4v9RDIQfMFybDDdq82WSXH8STVpUrhHVvjH7Oow8hsCviNWyNp17Vqu0HDXo23oJF6Up9y6GMk");'>
+<!-- Overlay for better HUD readability -->
+<div class="absolute inset-0 bg-black/10"></div>
+<!-- HUD Container -->
+<div class="relative z-10 w-full h-full p-4 md:p-6 lg:p-8 pointer-events-none">
+<div class="grid grid-cols-3 grid-rows-3 w-full h-full">
+<!-- Top-Left: Player Status -->
+<div class="col-start-1 row-start-1 pointer-events-auto">
+<div class="flex flex-col gap-4 max-w-sm p-4 rounded-lg bg-black/40 backdrop-blur-sm">
+<!-- Profile Header -->
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-16 w-16 min-w-16" data-alt="Avatar of a ninja character with spiky hair and a determined expression." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpJINfvGHlhudlgmko8v8bhlq700QyQyBTd-zXmXyAmys_eP4OIBv70WFYay69lSYFV1YSG8A7XdDuIkVfQtAQIZLxe2qO3Qw762_oJt6IMNAsBG5l1KvxY1rGw4dAVUI5fNUfLngutb2fXbg5ix31hOnbA1lHOdexrT-0oPvdbJgGq-e514Tt13BYusrX0HX-wq6wggmI6bwk8cSjBc4gwHPAYewPB4x4nB20cptbEXgiBFQqsMQbwBES0jLrKyV34PlgYJ9-2R0");'></div>
+<div class="flex flex-col">
+<p class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">UzumakiNaruto</p>
+<p class="text-gray-300 text-sm">Nível 50</p>
+</div>
+</div>
+<!-- Progress Bars -->
+<div class="flex flex-col gap-3">
+<!-- HP Bar -->
+<div class="flex flex-col gap-2">
+<div class="flex gap-4 justify-between items-center">
+<p class="text-white text-sm font-medium leading-normal">HP</p>
+<p class="text-gray-200 text-xs font-normal leading-normal">850/1000</p>
+</div>
+<div class="rounded-full bg-black/50 h-2.5">
+<div class="h-2.5 rounded-full bg-[#E53935]" style="width: 85%;"></div>
+</div>
+</div>
+<!-- Chakra Bar -->
+<div class="flex flex-col gap-2">
+<div class="flex gap-4 justify-between items-center">
+<p class="text-white text-sm font-medium leading-normal">Chakra</p>
+<p class="text-gray-200 text-xs font-normal leading-normal">600/750</p>
+</div>
+<div class="rounded-full bg-black/50 h-2.5">
+<div class="h-2.5 rounded-full bg-[#1E88E5]" style="width: 80%;"></div>
+</div>
+</div>
+<!-- XP Bar -->
+<div class="flex flex-col gap-2">
+<div class="flex gap-4 justify-between items-center">
+<p class="text-white text-sm font-medium leading-normal">XP</p>
+<p class="text-gray-200 text-xs font-normal leading-normal">12.345/20.000</p>
+</div>
+<div class="rounded-full bg-black/50 h-2.5">
+<div class="h-2.5 rounded-full bg-[#FFB300]" style="width: 61%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Top-Right: Minimap & Quests -->
+<div class="col-start-3 row-start-1 flex flex-col items-end gap-4 pointer-events-auto">
+<!-- Minimap -->
+<div class="w-56 h-56 bg-center bg-no-repeat aspect-square bg-cover rounded-full border-2 border-white/20 shadow-lg" data-alt="Circular minimap showing a top-down view of the current area with player and quest markers." data-location="Konoha" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxH0B6hi_7LKwjGou9gPli7o_nKYalrnYNmf8rnoqJV5pYPAB09APEDL4VHjWXMZwN0MqcXSk3ZFw-x528qAMgJ0BWGT2DIxxz21V3uXewHTbGWqlNj2YJkGBaUzXX6hLI-KK1MAwlDiQghTJ2cvS97CkAbrRxFjFoEDrGmW4JaHfAUnwuWes9mR0n4yE11cEL3ElxWstovinVG6ADLMK130Yb9bGrv8viJqinpQ5ETeM-MjkKOBkQnmYEmOzV3oepLpsdicZrChs");'></div>
+<!-- Quest Tracker -->
+<div class="flex flex-col gap-4 p-4 rounded-lg bg-black/40 backdrop-blur-sm max-w-xs w-full">
+<h3 class="text-lg font-bold text-white border-b border-white/20 pb-2">Missões Ativas</h3>
+<div class="flex flex-col gap-4 text-gray-200 text-sm">
+<div class="flex flex-col">
+<p class="font-semibold text-white">O Pergaminho Perdido</p>
+<p class="text-gray-300">- Derrote 5 Ninjas Renegados: 2/5</p>
+<p class="text-gray-300">- Fale com o Hokage</p>
+</div>
+<div class="flex flex-col">
+<p class="font-semibold text-white">Coleta de Ervas</p>
+<p class="text-gray-300">- Colete 10 Ervas Medicinais: 8/10</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom-Left: Chat Window -->
+<div class="col-start-1 row-start-3 self-end pointer-events-auto">
+<div class="flex flex-col max-w-md w-full h-64 bg-black/40 backdrop-blur-sm rounded-lg overflow-hidden">
+<!-- Chat Tabs -->
+<div class="flex border-b border-white/10 shrink-0">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-white/80 px-4 py-2" href="#">
+<p class="text-white text-sm font-bold leading-normal tracking-[0.015em]">Geral</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent px-4 py-2" href="#">
+<p class="text-gray-400 text-sm font-bold leading-normal tracking-[0.015em]">Clã</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent px-4 py-2" href="#">
+<p class="text-gray-400 text-sm font-bold leading-normal tracking-[0.015em]">Grupo</p>
+</a>
+</div>
+<!-- Chat Messages -->
+<div class="flex-grow p-3 space-y-2 text-sm text-white overflow-y-auto">
+<p><span class="font-bold text-yellow-400">[Sistema]</span> Você recebeu 150 XP.</p>
+<p><span class="font-bold text-blue-400">[Sasuke]</span> Encontrei o pergaminho!</p>
+<p><span class="font-bold text-pink-400">[Sakura]</span> Cuidado, mais inimigos se aproximando!</p>
+<p><span class="font-bold text-green-400">[Kakashi]</span> Bom trabalho, equipe.</p>
+</div>
+<!-- Chat Input -->
+<div class="p-2 border-t border-white/10 shrink-0">
+<input class="w-full bg-black/30 text-white border-0 focus:ring-1 focus:ring-white/50 rounded-md text-sm px-3 py-1.5" placeholder="Digite sua mensagem..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Bottom-Right: Action Bar & Menus -->
+<div class="col-start-3 row-start-3 self-end flex flex-col items-end gap-4 pointer-events-auto">
+<!-- Action/Shortcut Bar -->
+<div class="grid grid-cols-5 gap-2 p-2 rounded-lg bg-black/40 backdrop-blur-sm">
+<!-- Example skills -->
+<div class="w-14 h-14 bg-black/50 rounded-md border border-white/10 flex items-center justify-center relative bg-cover bg-center" data-alt="Icon of a fireball jutsu." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCTp-u3CwEO2uCp7fqlOhNLKPSTMmp4bz4ZYqTMx6icJKxptZVJRfYtGy-7wrHxKD9rOAHxYN-6cm7xxyQ6LKNJnAcUx-eODA8-Ay7DOYNxljqciz7d7Bx1kzFJ1uRTWT9_3_m5gx3MbdVfNM7oPvUWZIQjgLFQqwQCNbZrzhmPKhuCKKoyih2KXfhdLq7xkWxr46_-SEO8xtve3LZVKuns91veWg84Xepgk00dhOkj2neBThAd9HAdgpFk0l_Hv0agNfdgxF1Oyz8')"><span class="absolute bottom-1 right-1 text-xs font-bold text-white" style="text-shadow: 1px 1px 2px black;">1</span></div>
+<div class="w-14 h-14 bg-black/50 rounded-md border border-white/10 flex items-center justify-center relative bg-cover bg-center" data-alt="Icon of a water dragon jutsu." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDRpKVB3YkTtjEIHl0CkZlaXurzCOt9BWU1GtO2Iq1TT4TQabsDHJZW_wfWEahNOFOcWTwPGYAWdqLDUxCRNTSjZT9MuIDp6XzLXo4LZ9YuwNlB0GkCdWlWv_m-1j23vCAzSEmvitfPqcXhljQGQIiaeAqxEpipRgH51PtZqn7f8u1JaHdD_SXflfO9eV6ClhrKgR5Sd84riKnMIcR4XarIduDkpKx02zGmOrIZepQPra8Uw3A-hTeB5FI0FECv4YmtCe332g7t97c')"><span class="absolute bottom-1 right-1 text-xs font-bold text-white" style="text-shadow: 1px 1px 2px black;">2</span></div>
+<div class="w-14 h-14 bg-black/50 rounded-md border border-white/10 flex items-center justify-center relative bg-cover bg-center" data-alt="Icon of a shadow clone jutsu." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHU_3bigPrgw1-xscUlCBEQIlTg4yzcAHgCh68v0vWw4AL-yrH5qTJmB6UFgpzTqOeKLzYMq7ONStztq_0a9Vlw_BML6QwHfAzZaPLKcIYW6mlKY54oy4JeK-adKRywkjUut5hWyx2xt2uxypinYeOtPbSDnQxEy5_XBAT5fbFNAtD_xGd1ilB6NtitXjsc_P7gFZrv54N_1gFBHgDjGqndcUorIC08OYUl0z0t6eM8MD2sjj_qKasmlma7iePtwkbiorvFv2_M4s')"><span class="absolute bottom-1 right-1 text-xs font-bold text-white" style="text-shadow: 1px 1px 2px black;">3</span></div>
+<div class="w-14 h-14 bg-black/50 rounded-md border border-white/10 flex items-center justify-center relative bg-cover bg-center opacity-50" data-alt="Icon of a healing jutsu, currently on cooldown." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAINFH8UFrbOLRGwc6lsyTtsELQC-dMH-1off3inCQHFlDZufkn0j41GS_HsQMw5rr90Kp41dxjhADmOASSEU2TBE5FKkB3JEQBGLTrQgObdnORzxSIwgoO_uQu9APplKMT1vx1vtOKSKe1-3J0DPHP5em_mXJV2vi1ZtuxmhdJI1-cOeYFKRHnloWh3bYuuks4fLgB2-XchW9P2fxroGM5WDaB1V9LzWRbEhiMSa1UUtZf7SM4JtFJuc1Lw1YvU5rgL1uThyRLO8o')"><span class="absolute bottom-1 right-1 text-xs font-bold text-white" style="text-shadow: 1px 1px 2px black;">4</span></div>
+<div class="w-14 h-14 bg-black/50 rounded-md border border-white/10 flex items-center justify-center relative bg-cover bg-center" data-alt="Icon of a potion item." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqaKXX_aSY00NqTBX-UiND6FmGaqTOSjZF2kDq-CpAZUTISuB686u4Vd-k-OLyuo_3_NHW5UTPlvmn3rzK5Mr_6_3yn_VVyKRzfPjuuPua47NW5rw07SLnBdF9pjXtbufN4N1afS96xlQX7J7CcGa4_-J6howV9r45MwHpKHY4srWEehWMxcsW0FWy8ZvxiRacjHtOnjoVKUOKdnEZTVQrHFtp_ksivJ6ARqxm3Q3Ff_sF-azQw4RwN-hg0yemNHQXLyBC7AzhZ_g')"><span class="absolute bottom-1 right-1 text-xs font-bold text-white" style="text-shadow: 1px 1px 2px black;">5</span></div>
+<div class="w-14 h-14 bg-black/50 rounded-md border border-white/10 flex items-center justify-center relative bg-cover bg-center" data-alt="Icon of a defensive earth wall jutsu." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBIxzYSnJEsOv5x-BlShW0gC4Ss_2_bWfA1dFqiFH3iwSNlIl8KArv_n3cDiNXpgUk7Zj9V2_SpjOGmzr8_WYPLGrcsfBJj7zeWsnJ3OpZucHl_M7kmnKgFjCfm-5t9nsqz91XJJVTpv9iY9QuJz-gRH66pRi7IOy3h73z-86QlDWY5Zwgmqhr37Xqs-sqUHMdH21k_i7X8BenfduLaJpzt66R5xFRLsbYv1H4ve86zBxnbjlP59C1RYT6xfzY5E4yqabOCwfEDIYM')"><span class="absolute bottom-1 right-1 text-xs font-bold text-white" style="text-shadow: 1px 1px 2px black;">6</span></div>
+<div class="w-14 h-14 bg-black/50 rounded-md border border-white/10 flex items-center justify-center relative"></div>
+<div class="w-14 h-14 bg-black/50 rounded-md border border-white/10 flex items-center justify-center relative"></div>
+<div class="w-14 h-14 bg-black/50 rounded-md border border-white/10 flex items-center justify-center relative"></div>
+<div class="w-14 h-14 bg-black/50 rounded-md border border-white/10 flex items-center justify-center relative"></div>
+</div>
+<!-- Menu Icons -->
+<div class="flex gap-2 p-2 rounded-lg bg-black/40 backdrop-blur-sm">
+<button class="w-12 h-12 bg-black/50 rounded-md border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</button>
+<button class="w-12 h-12 bg-black/50 rounded-md border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="swords">swords</span>
+</button>
+<button class="w-12 h-12 bg-black/50 rounded-md border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</button>
+<button class="w-12 h-12 bg-black/50 rounded-md border border-white/10 flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+@import "tailwindcss";
+
+:root {
+  --background: #f6f6f8;
+  --foreground: #171717;
+  --ninja-charcoal: #2E2E2E;
+  --ninja-brown: #3B2A1A;
+  --ninja-slate: #5A5A5A;
+  --ninja-parchment: #D8C9A3;
+  --ninja-forest: #1E3B30;
+  --ninja-crimson: #8C1C1C;
+  --ninja-moonlight: #7C92A1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ninja-charcoal: var(--ninja-charcoal);
+  --color-ninja-brown: var(--ninja-brown);
+  --color-ninja-slate: var(--ninja-slate);
+  --color-ninja-parchment: var(--ninja-parchment);
+  --color-ninja-forest: var(--ninja-forest);
+  --color-ninja-crimson: var(--ninja-crimson);
+  --color-ninja-moonlight: var(--ninja-moonlight);
+  --color-primary: #b91c1c;
+  --color-background-light: #f6f6f8;
+  --color-background-dark: #111318;
+  --color-surface-dark: #1a1d23;
+  --color-border-dark: #282e39;
+  --color-text-muted-dark: #9da6b9;
+  --color-highlight-gold: #f59e0b;
+  --font-display: "Spline Sans", Arial, sans-serif;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #101622;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-display);
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  font-size: 24px;
+}
+
+.skill-node {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.skill-node:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.7);
+}
+
+.bg-forest-bg {
+  background-image: url('https://images.unsplash.com/photo-1476820865390-c52aeebb9891?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+}
